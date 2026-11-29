@@ -61,8 +61,15 @@ def test_native_report_features():
     assert len(currency) == 3
     assert all(v["objects"]["selection"][0]["properties"]["singleSelect"]["expr"]["Literal"]["Value"] == "true" for v in currency)
     assert sum(v["visualType"] == "funnel" for v in visuals) == 2
-    growth = [v for v in visuals if "calloutValue" in v.get("objects", {})]
-    assert len(growth) == 1
+    rules = [rule for v in visuals for rule in v.get("objects", {}).get("calloutValue", [])]
+    assert {rule["selector"]["metadata"] for rule in rules} == {
+        "FactEvent." + name for name in (
+            "Session Growth", "Event Quality Status", "Duplicate Events",
+            "Missing Event Fields", "Orphan Event Sessions",
+            "Orphan Event Customers", "Orphan Event Dates",
+        )
+    }
+    assert len(rules) == 7
 
 
 def test_local_snapshot_parameter():
