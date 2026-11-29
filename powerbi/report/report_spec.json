@@ -228,7 +228,9 @@
           "type": "cards",
           "measures": [
             "Events",
-            "Sessions"
+            "Sessions",
+            "Event Quality Status",
+            "Event Age Hours"
           ],
           "fields": []
         },
@@ -240,6 +242,24 @@
           "fields": [
             "DimDate.date_utc"
           ]
+        },
+        {
+          "type": "cards",
+          "measures": [
+            "Duplicate Events",
+            "Missing Event Fields",
+            "Orphan Event Sessions",
+            "Orphan Event Customers",
+            "Orphan Event Dates"
+          ],
+          "fields": []
+        },
+        {
+          "type": "table",
+          "measures": [
+            "Latest Event UTC"
+          ],
+          "fields": []
         }
       ],
       "metadata": [
