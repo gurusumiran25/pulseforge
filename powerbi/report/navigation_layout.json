@@ -62,8 +62,8 @@
           "index": 3,
           "x": 24,
           "y": 464,
-          "width": 608,
-          "height": 208
+          "width": 1232,
+          "height": 232
         }
       ],
       "currencyControl": true
@@ -96,8 +96,8 @@
           "index": 3,
           "x": 24,
           "y": 464,
-          "width": 608,
-          "height": 208
+          "width": 1232,
+          "height": 232
         }
       ],
       "currencyControl": false
@@ -117,14 +117,14 @@
           "x": 24,
           "y": 240,
           "width": 608,
-          "height": 208
+          "height": 456
         },
         {
           "index": 2,
           "x": 648,
           "y": 240,
           "width": 608,
-          "height": 208
+          "height": 456
         }
       ],
       "currencyControl": true
@@ -143,21 +143,21 @@
           "index": 1,
           "x": 24,
           "y": 240,
-          "width": 608,
-          "height": 208
+          "width": 400,
+          "height": 232
         },
         {
           "index": 2,
-          "x": 648,
+          "x": 440,
           "y": 240,
-          "width": 608,
-          "height": 208
+          "width": 816,
+          "height": 232
         },
         {
           "index": 3,
           "x": 24,
-          "y": 464,
-          "width": 608,
+          "y": 488,
+          "width": 1232,
           "height": 208
         }
       ],
@@ -191,8 +191,8 @@
           "index": 3,
           "x": 24,
           "y": 464,
-          "width": 608,
-          "height": 208
+          "width": 1232,
+          "height": 232
         }
       ],
       "currencyControl": false
@@ -246,14 +246,14 @@
           "x": 24,
           "y": 240,
           "width": 608,
-          "height": 208
+          "height": 456
         },
         {
           "index": 2,
           "x": 648,
           "y": 240,
           "width": 608,
-          "height": 208
+          "height": 456
         }
       ],
       "currencyControl": false
