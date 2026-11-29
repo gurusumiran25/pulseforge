@@ -17,16 +17,16 @@ Mark DimDate as the date table. Create each measure separately.
 ```dax
 Daily Active Customers = DISTINCTCOUNT(FactDailyUser[user_id])
 Rolling 7 Day Sessions = 
-    VAR EndDate = MAX(DimDate[date_utc])
-    VAR StartDate = EndDate - 6
-    RETURN IF(StartDate >= CALCULATE(MIN(DimDate[date_utc]), REMOVEFILTERS(DimDate)),
-        DIVIDE(CALCULATE([Sessions], REMOVEFILTERS(DimDate), DATESBETWEEN(DimDate[date_utc], StartDate, EndDate)), 7))
+    VAR WindowEndDate = MAX(DimDate[date_utc])
+    VAR WindowStartDate = WindowEndDate - 6
+    RETURN IF(WindowStartDate >= CALCULATE(MIN(DimDate[date_utc]), REMOVEFILTERS(DimDate)),
+        DIVIDE(CALCULATE([Sessions], REMOVEFILTERS(DimDate), DATESBETWEEN(DimDate[date_utc], WindowStartDate, WindowEndDate)), 7))
 Prior Window Sessions =
-    VAR StartDate = MIN(DimDate[date_utc])
-    VAR EndDate = MAX(DimDate[date_utc])
-    VAR Days = DATEDIFF(StartDate, EndDate, DAY)+1
-    RETURN IF(COUNTROWS(VALUES(DimDate[date_utc])) = Days && StartDate-Days >= CALCULATE(MIN(DimDate[date_utc]), REMOVEFILTERS(DimDate)),
-        CALCULATE([Sessions], REMOVEFILTERS(DimDate), DATESBETWEEN(DimDate[date_utc], StartDate-Days, StartDate-1)))
+    VAR WindowStartDate = MIN(DimDate[date_utc])
+    VAR WindowEndDate = MAX(DimDate[date_utc])
+    VAR Days = DATEDIFF(WindowStartDate, WindowEndDate, DAY)+1
+    RETURN IF(COUNTROWS(VALUES(DimDate[date_utc])) = Days && WindowStartDate-Days >= CALCULATE(MIN(DimDate[date_utc]), REMOVEFILTERS(DimDate)),
+        CALCULATE([Sessions], REMOVEFILTERS(DimDate), DATESBETWEEN(DimDate[date_utc], WindowStartDate-Days, WindowStartDate-1)))
 Session Growth = DIVIDE([Sessions]-[Prior Window Sessions], [Prior Window Sessions])
 ```
 
@@ -36,12 +36,12 @@ Cohort retention: create disconnected CohortDay table using GENERATESERIES(1,7,1
 Observed Cohort Retention =
     VAR C = SELECTEDVALUE(DimDate[date_utc])
     VAR N = SELECTEDVALUE(CohortDay[Value], 1)
-    VAR LastDate = CALCULATE(MAX(DimDate[date_utc]), REMOVEFILTERS(DimDate))
+    VAR SnapshotEndDate = CALCULATE(MAX(DimDate[date_utc]), REMOVEFILTERS(DimDate))
     VAR Members = FILTER(VALUES(DimCustomer[user_id]),
         CALCULATE(MIN(FactDailyUser[date_utc]), REMOVEFILTERS(DimDate)) = C)
     VAR Returned = FILTER(Members,
         CALCULATE(COUNTROWS(FactDailyUser), REMOVEFILTERS(DimDate), DimDate[date_utc] = C+N) > 0)
-    RETURN IF(NOT ISBLANK(C) && NOT ISBLANK(N) && C+N <= LastDate, DIVIDE(COUNTROWS(Returned), COUNTROWS(Members)))
+    RETURN IF(NOT ISBLANK(C) && NOT ISBLANK(N) && C+N <= SnapshotEndDate, DIVIDE(COUNTROWS(Returned), COUNTROWS(Members)))
 ```
 
 Native engine tests pending. A missing activity date is treated as zero only within a verified complete snapshot. Use cohort offsets 1, 3 and 7 for report cards.
