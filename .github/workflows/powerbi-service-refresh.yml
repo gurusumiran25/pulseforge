@@ -1,0 +1,43 @@
+name: Power BI Service refresh preflight
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 4 * * *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: powerbi-service-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && vars.POWERBI_REFRESH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require successful upstream publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily-public-feed.yml/runs?branch=main&event=schedule&per_page=10" > "$RUNNER_TEMP/pulseforge-publisher-$GITHUB_RUN_ID.json"
+          python3 - "$RUNNER_TEMP/pulseforge-publisher-$GITHUB_RUN_ID.json" <<'PY'
+          import datetime
+          import json
+          import sys
+          with open(sys.argv[1]) as f:
+              runs = json.load(f)["workflow_runs"]
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          if not runs or not runs[0]["created_at"].startswith(today) or runs[0]["conclusion"] != "success":
+              raise SystemExit("Today's scheduled publisher has not succeeded")
+          PY
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify published pointer exists
+        run: test -f data/bi/current.json
+      - name: Record preflight boundary
+        run: echo "Publication preflight only. Execute refresh on an isolated authorized external scheduler." >> "$GITHUB_STEP_SUMMARY"
+      - name: Report refresh failure
+        if: failure()
+        run: |
+          echo "::error::Power BI publication preflight failed. Review upstream publication before refresh."
+          echo "Power BI refresh requires operator review." >> "$GITHUB_STEP_SUMMARY"
