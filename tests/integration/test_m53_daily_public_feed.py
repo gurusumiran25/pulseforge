@@ -130,7 +130,7 @@ def test_fourteen_day_growth_acceptance(tmp_path):
     evidence = expected_evidence(bi_root, now=datetime(2026, 11, 23, tzinfo=timezone.utc))
     snapshot = bi_root / evidence["snapshot"]
     tables = {p.name: p.read_bytes() for p in snapshot.glob("*.csv")}
-    metrics = period_metrics(tables, date(2026, 11, 16), date(2026, 11, 22))
+    metrics = period_metrics(tables, "2026-11-16", "2026-11-22")
     assert metrics["sessions"] == 28
     assert metrics["prior_sessions"] == 28
     assert metrics["session_growth"] == 0
