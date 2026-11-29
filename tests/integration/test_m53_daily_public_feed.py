@@ -103,7 +103,7 @@ def test_daily_publication_quality_and_dates(tmp_path):
         write_package(destination / "PulseForge", snapshot_id=pointer["snapshot"])
         (destination / "expected-kpis.json").write_text(
             json.dumps(evidence, indent=2, default=str), encoding="utf-8")
-    assert validate_report(load_report()) == 24
+    assert validate_report(load_report()) == 26
     assert validate_layout(load_layout(), load_report()) == 7
     # A corrupted immutable file must prevent refresh, without changing the pointer.
     (snapshot / "FactEvent.csv").write_bytes(b"corrupt")
