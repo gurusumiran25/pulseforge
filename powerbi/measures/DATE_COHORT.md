@@ -30,12 +30,12 @@ Prior Window Sessions =
 Session Growth = DIVIDE([Sessions]-[Prior Window Sessions], [Prior Window Sessions])
 ```
 
-Cohort retention: create disconnected CohortDay table using GENERATESERIES(1,7,1). Select exactly one cohort date using DimDate and one offset using CohortDay. First observed activity within the snapshot defines membership, not acquisition. Suppress immature cohorts.
+Cohort retention: create disconnected CohortDay table using GENERATESERIES(1,7,1). Select exactly one cohort date using DimDate. The runtime-safe report uses day 1 by default; an explicit single CohortDay offset can override it. First observed activity within the snapshot defines membership, not acquisition. Suppress immature cohorts.
 
 ```dax
 Observed Cohort Retention =
     VAR C = SELECTEDVALUE(DimDate[date_utc])
-    VAR N = SELECTEDVALUE(CohortDay[Value])
+    VAR N = SELECTEDVALUE(CohortDay[Value], 1)
     VAR LastDate = CALCULATE(MAX(DimDate[date_utc]), REMOVEFILTERS(DimDate))
     VAR Members = FILTER(VALUES(DimCustomer[user_id]),
         CALCULATE(MIN(FactDailyUser[date_utc]), REMOVEFILTERS(DimDate)) = C)
