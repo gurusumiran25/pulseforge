@@ -81,6 +81,7 @@ def test_missing_parameter(service, plan):
 
 def test_stale_readback(service, plan):
     service.update_snapshot.side_effect = None
+    service.update_snapshot.return_value = {"status": 200}
     result = orchestrate_refresh(service, "root")
     assert result["stage"] == "parameter_readback"
     service.start_refresh.assert_not_called()
