@@ -3,7 +3,7 @@ from services.analytics.bi_report import load_report, validate_report
 
 
 def test_report_contract():
-    assert validate_report(load_report()) == 24
+    assert validate_report(load_report()) == 26
 
 
 @pytest.mark.parametrize("kind", ["measure", "field", "currency", "page", "visual"])
