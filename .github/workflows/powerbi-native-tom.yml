@@ -29,7 +29,7 @@ jobs:
           var database = TmdlSerializer.DeserializeDatabaseFromFolder(args[0]);
           var model = database.Model;
           if (model.Tables.Count != 10 || model.Relationships.Count != 12 ||
-              model.Tables.Sum(t => t.Measures.Count) != 34)
+              model.Tables.Sum(t => t.Measures.Count) != 42)
               throw new Exception("Unexpected model counts");
           var root = System.IO.Path.GetFullPath("powerbi/measures");
           var expected = new Dictionary<string,string>();
@@ -37,7 +37,7 @@ jobs:
           foreach (System.Text.RegularExpressions.Match block in System.Text.RegularExpressions.Regex.Matches(System.IO.File.ReadAllText(path).Replace("\r\n", "\n"), @"```dax\n(.*?)\n```", System.Text.RegularExpressions.RegexOptions.Singleline))
           foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(block.Groups[1].Value, @"^([A-Za-z][A-Za-z0-9 ]*) =([^\n]*(?:\n[ \t]+[^\n]*)*)", System.Text.RegularExpressions.RegexOptions.Multiline))
               expected.Add(m.Groups[1].Value.Trim(), m.Groups[2].Value.Trim());
-          if (expected.Count != 34) throw new Exception("Expected source count: " + expected.Count);
+          if (expected.Count != 42) throw new Exception("Expected source count: " + expected.Count);
           string Normalize(string s) => System.Text.RegularExpressions.Regex.Replace(s.Trim(), @"\s+", " ");
           foreach (var measure in model.Tables.SelectMany(t => t.Measures)) {
               if (!expected.ContainsKey(measure.Name) || Normalize(measure.Expression) != Normalize(expected[measure.Name]))
@@ -46,8 +46,8 @@ jobs:
               if (percent && measure.FormatString != "0.00%")
                   throw new Exception("Format roundtrip mismatch: " + measure.Name);
           }
-          Console.WriteLine("All 34 DAX expressions roundtrip without metadata contamination");
-          Console.WriteLine("TOM deserialization passed: 10 tables, 12 relationships, 34 measures");
+          Console.WriteLine("All 42 DAX expressions roundtrip without metadata contamination");
+          Console.WriteLine("TOM deserialization passed: 10 tables, 12 relationships, 42 measures");
           '@ | Set-Content build/TomCheck/Program.cs
           dotnet run --project build/TomCheck -- (Resolve-Path build/PulseForge/PulseForge.SemanticModel/definition).Path
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
