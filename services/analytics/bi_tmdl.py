@@ -29,6 +29,8 @@ def generate_sources(root=ROOT):
         for column, kind in columns:
             lines.extend(["", "\tcolumn " + column, "\t\tdataType: " + TYPE_MAP[kind],
                           "\t\tsourceColumn: " + column, "\t\tsummarizeBy: none"])
+            if kind == "type date":
+                lines.append("\t\tformatString: yyyy-MM-dd")
         # Normalize timezone-aware M values to UTC datetime for the tabular engine.
         zoned = [col for col, kind in columns if kind == "type datetimezone"]
         if zoned:
@@ -70,6 +72,12 @@ def generate_model_sources(root=ROOT, snapshot_id="UNCONFIGURED"):
         lines.extend(["", "\tmeasure '" + name + "' =", *["\t\t\t" + line for line in expression.splitlines()]])
         if name.endswith("Rate") or name in ("Purchase Conversion", "Session Growth", "Observed Cohort Retention"):
             lines.append("\t\tformatString: 0.00%")
+        elif name in ("Event Age Hours", "Rolling 7 Day Sessions"):
+            lines.append("\t\tformatString: 0.0")
+        elif name == "Latest Event UTC":
+            lines.append("\t\tformatString: yyyy-MM-dd HH:mm:ss")
+        elif name in ("Gross Revenue", "Refund Amount", "Net Revenue", "Monetary Value"):
+            lines.append("\t\tformatString: #,0.00")
     sources["tables/FactEvent.tmdl"] = "\n".join(lines) + "\n" + sources["tables/FactEvent.tmdl"].split("\n", 1)[1]
     fn = (root / "powerbi/queries/LoadSnapshotTable.pq").read_text()
     sources["expressions.tmdl"] = 'expression SnapshotId = "' + snapshot_id + '" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]\n\nexpression LoadSnapshotTable =\n' + "\n".join("\t" + line for line in fn.splitlines()) + "\n"
