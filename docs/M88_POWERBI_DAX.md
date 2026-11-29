@@ -23,16 +23,18 @@ Product Views = COUNTROWS(FactProductView)
 Product Viewers = DISTINCTCOUNT(FactProductView[user_id])
 Product Viewing Sessions = DISTINCTCOUNT(FactProductView[session_id])
 Active Customer Days = COUNTROWS(FactDailyUser)
-Duplicate Events = COALESCE(COUNTROWS(FactEvent) - DISTINCTCOUNT(FactEvent[event_id]), 0)
-Missing Event Fields = COALESCE(SUMX(FactEvent, INT(ISBLANK(FactEvent[event_id])) + INT(ISBLANK(FactEvent[session_id])) + INT(ISBLANK(FactEvent[user_id])) + INT(ISBLANK(FactEvent[event_name])) + INT(ISBLANK(FactEvent[event_time_utc])) + INT(ISBLANK(FactEvent[date_utc]))), 0)
-Orphan Event Sessions = COALESCE(COUNTROWS(EXCEPT(SELECTCOLUMNS(FactEvent, "SessionKey", FactEvent[session_id]), SELECTCOLUMNS(ALL(FactSession), "SessionKey", FactSession[session_id]))), 0)
-Orphan Event Customers = COALESCE(COUNTROWS(EXCEPT(SELECTCOLUMNS(FactEvent, "CustomerKey", FactEvent[user_id]), SELECTCOLUMNS(ALLNOBLANKROW(DimCustomer), "CustomerKey", DimCustomer[user_id]))), 0)
-Orphan Event Dates = COALESCE(COUNTROWS(EXCEPT(SELECTCOLUMNS(FactEvent, "DateKey", FactEvent[date_utc]), SELECTCOLUMNS(ALLNOBLANKROW(DimDate), "DateKey", DimDate[date_utc]))), 0)
+Duplicate Events = CALCULATE(COALESCE(COUNTROWS(FactEvent) - DISTINCTCOUNT(FactEvent[event_id]), 0), REMOVEFILTERS())
+Missing Event Fields = CALCULATE(COALESCE(SUMX(FactEvent, INT(ISBLANK(FactEvent[event_id])) + INT(ISBLANK(FactEvent[session_id])) + INT(ISBLANK(FactEvent[user_id])) + INT(ISBLANK(FactEvent[event_name])) + INT(ISBLANK(FactEvent[event_time_utc])) + INT(ISBLANK(FactEvent[date_utc]))), 0), REMOVEFILTERS())
+Orphan Event Sessions = CALCULATE(COALESCE(COUNTROWS(EXCEPT(SELECTCOLUMNS(FactEvent, "SessionKey", FactEvent[session_id]), SELECTCOLUMNS(ALL(FactSession), "SessionKey", FactSession[session_id]))), 0), REMOVEFILTERS())
+Orphan Event Customers = CALCULATE(COALESCE(COUNTROWS(EXCEPT(SELECTCOLUMNS(FactEvent, "CustomerKey", FactEvent[user_id]), SELECTCOLUMNS(ALLNOBLANKROW(DimCustomer), "CustomerKey", DimCustomer[user_id]))), 0), REMOVEFILTERS())
+Orphan Event Dates = CALCULATE(COALESCE(COUNTROWS(EXCEPT(SELECTCOLUMNS(FactEvent, "DateKey", FactEvent[date_utc]), SELECTCOLUMNS(ALLNOBLANKROW(DimDate), "DateKey", DimDate[date_utc]))), 0), REMOVEFILTERS())
 Latest Event UTC = CALCULATE(MAX(FactEvent[event_time_utc]), REMOVEFILTERS())
 Event Age Hours = IF(NOT ISBLANK([Latest Event UTC]), (UTCNOW() - [Latest Event UTC]) * 24)
-Event Quality Status = IF([Events] > 0 && [Duplicate Events] + [Missing Event Fields] + [Orphan Event Sessions] + [Orphan Event Customers] + [Orphan Event Dates] = 0 && NOT ISBLANK([Event Age Hours]) && [Event Age Hours] >= 0 && [Event Age Hours] <= 48, "PASS", "FAIL")
+Event Quality Status = IF(CALCULATE([Events], REMOVEFILTERS()) > 0 && [Duplicate Events] + [Missing Event Fields] + [Orphan Event Sessions] + [Orphan Event Customers] + [Orphan Event Dates] = 0 && NOT ISBLANK([Event Age Hours]) && [Event Age Hours] >= 0 && [Event Age Hours] <= 48, "PASS", "FAIL")
 ```
 
 Format rates as percentages. Display selected currency alongside amounts; never sum currencies. Session conversion is observed session-level completion, not ordered funnel attribution. Product measures respond to product filters; general session and revenue measures do not. Event date and session-start date have distinct semantics. Customer counts represent the selected observation window.
 
 Native DAX engine execution and parity tests are pending. Retention and RFM require separate cohort and customer-window definitions.
+
+Quality diagnostics are snapshot-wide, independent of the report date slicer. Freshness is evaluated at query time in UTC; historical acceptance fixtures can therefore show FAIL when opened later. These measures inspect curated data, not upstream rejected records.
