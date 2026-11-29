@@ -15,7 +15,11 @@ def service():
     client.parameters.return_value = {"body": {"value": [
         {"name": "SnapshotId", "currentValue": PREVIOUS}
     ]}}
-    client.update_snapshot.return_value = {"status": 200}
+    def update(snapshot):
+        client.parameters.return_value["body"]["value"][0]["currentValue"] = snapshot
+        return {"status": 200}
+
+    client.update_snapshot.side_effect = update
     client.start_refresh.return_value = {"status": 202, "request_id": "r1"}
     return client
 
@@ -54,6 +58,7 @@ def test_noop(service, plan):
 
 
 def test_parameter_failure(service, plan):
+    service.update_snapshot.side_effect = None
     service.update_snapshot.return_value = {"status": 500}
     assert orchestrate_refresh(service, "root")["stage"] == "parameter_update"
     service.start_refresh.assert_not_called()
@@ -71,4 +76,20 @@ def test_missing_parameter(service, plan):
     service.parameters.return_value = {"body": {"value": []}}
     with pytest.raises(ValueError, match="SnapshotId"):
         orchestrate_refresh(service, "root")
+    service.start_refresh.assert_not_called()
+
+
+def test_stale_readback(service, plan):
+    service.update_snapshot.side_effect = None
+    result = orchestrate_refresh(service, "root")
+    assert result["stage"] == "parameter_readback"
+    service.start_refresh.assert_not_called()
+
+
+def test_late_active_refresh(service, plan):
+    service.refresh_history.side_effect = [
+        {"body": {"value": []}},
+        {"body": {"value": [{"status": "Unknown"}]}},
+    ]
+    assert orchestrate_refresh(service, "root")["status"] == "blocked"
     service.start_refresh.assert_not_called()
