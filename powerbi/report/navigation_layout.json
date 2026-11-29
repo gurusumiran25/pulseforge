@@ -210,9 +210,23 @@
         {
           "index": 1,
           "x": 24,
+          "y": 400,
+          "width": 800,
+          "height": 272
+        },
+        {
+          "index": 2,
+          "x": 24,
           "y": 240,
-          "width": 608,
-          "height": 208
+          "width": 1232,
+          "height": 144
+        },
+        {
+          "index": 3,
+          "x": 840,
+          "y": 400,
+          "width": 416,
+          "height": 272
         }
       ],
       "currencyControl": false
