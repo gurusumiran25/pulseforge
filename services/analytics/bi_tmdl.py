@@ -67,7 +67,7 @@ def generate_model_sources(root=ROOT, snapshot_id="UNCONFIGURED"):
     sources = generate_sources(root)
     lines = ["table FactEvent"]
     for name, expression in measure_sources(root).items():
-        lines.extend(["", "\tmeasure '" + name + "' =", *["\t\t" + line for line in expression.splitlines()]])
+        lines.extend(["", "\tmeasure '" + name + "' =", *["\t\t\t" + line for line in expression.splitlines()]])
         if name.endswith("Rate") or name in ("Purchase Conversion", "Session Growth", "Observed Cohort Retention"):
             lines.append("\t\tformatString: 0.00%")
     sources["tables/FactEvent.tmdl"] = "\n".join(lines) + "\n" + sources["tables/FactEvent.tmdl"].split("\n", 1)[1]
