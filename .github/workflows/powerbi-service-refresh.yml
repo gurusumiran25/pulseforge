@@ -1,0 +1,38 @@
+name: Power BI Service refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 4 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: powerbi-service-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && vars.POWERBI_REFRESH_ENABLED == 'true'
+    runs-on: [self-hosted, linux, powerbi-managed-identity]
+    environment: powerbi-production
+    timeout-minutes: 45
+    env:
+      POWERBI_WORKSPACE_ID: ${{ vars.POWERBI_WORKSPACE_ID }}
+      POWERBI_DATASET_ID: ${{ vars.POWERBI_DATASET_ID }}
+      POWERBI_MANAGED_IDENTITY_CLIENT_ID: ${{ vars.POWERBI_MANAGED_IDENTITY_CLIENT_ID }}
+      POWERBI_STATE_ROOT: ${{ vars.POWERBI_STATE_ROOT }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify persistent state configuration
+        run: |
+          test -n "$POWERBI_STATE_ROOT"
+          test -d "$POWERBI_STATE_ROOT"
+          test -w "$POWERBI_STATE_ROOT"
+          test -f data/bi/current.json
+      - name: Install isolated runtime
+        run: |
+          python3 -m venv "$RUNNER_TEMP/pulseforge-bi-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          "$RUNNER_TEMP/pulseforge-bi-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/bin/python" -m pip install -e . azure-identity
+      - name: Execute verified snapshot refresh
+        run: |
+          "$RUNNER_TEMP/pulseforge-bi-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/bin/python" -m services.analytics.bi_refresh_cli --snapshot-root data/bi --state-root "$POWERBI_STATE_ROOT" --managed-identity --execute
