@@ -112,3 +112,37 @@ def test_daily_publication_quality_and_dates(tmp_path):
     with pytest.raises(ValueError, match="integrity"):
         expected_evidence(bi_root, now=datetime(2026, 11, 23, tzinfo=timezone.utc))
     assert json.loads((bi_root / "current.json").read_text()) == pointer
+
+
+@pytest.mark.skipif(os.getenv("PULSEFORGE_RUN_M53_DAILY") != "1", reason="Real dbt integration opt-in")
+def test_fourteen_day_growth_acceptance(tmp_path):
+    from datetime import date, datetime, timezone
+    from pathlib import Path
+
+    from services.analytics.bi_acceptance import expected_evidence
+    from services.analytics.bi_kpis import period_metrics
+    from services.analytics.bi_pbip import write_package
+
+    bi_root = tmp_path / "bi"
+    result = build_public_feed(tmp_path / "public", as_of=date(2026, 11, 22),
+                               days=14, sessions_per_day=4, bi_output_dir=bi_root)
+    assert result["sessions"] == 56
+    evidence = expected_evidence(bi_root, now=datetime(2026, 11, 23, tzinfo=timezone.utc))
+    snapshot = bi_root / evidence["snapshot"]
+    tables = {p.name: p.read_bytes() for p in snapshot.glob("*.csv")}
+    metrics = period_metrics(tables, date(2026, 11, 16), date(2026, 11, 22))
+    assert metrics["sessions"] == 28
+    assert metrics["prior_sessions"] == 28
+    assert metrics["session_growth"] == 0
+    assert metrics["rolling_7_day_average"] == 4
+    bundle = os.getenv("PULSEFORGE_ACCEPTANCE_BUNDLE")
+    if bundle:
+        import shutil
+
+        destination = Path(bundle) / "fourteen-day"
+        destination.mkdir()
+        shutil.copytree(bi_root, destination / "snapshot")
+        write_package(destination / "PulseForge", snapshot_id=evidence["snapshot"])
+        (destination / "expected-kpis.json").write_text(
+            json.dumps({**evidence, "growth_window": ["2026-11-16", "2026-11-22"],
+                        "growth": metrics}, indent=2, default=str), encoding="utf-8")
