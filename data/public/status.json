@@ -4,10 +4,10 @@
   "events": 2671,
   "paid_sessions": 244,
   "payment_sidecar": {
-    "bronze_sha256": "3e9245ad15a299c15fcc0efadc67fba3b4729a795b69bd934178766c983bade8",
+    "bronze_sha256": "1fc1d36243f61b5904138a386f883d1923c6ca80a15e6bd8b18bd229d3424788",
     "rows": 244,
     "schema_version": 1,
-    "sha256": "91aa5a91289ee07b28f89bb1a10612207168a29196cedbb2ec1368e56e27d739"
+    "sha256": "f7049cb8289b06280aa264189e59af1b09c4cb7cdad5f5b33e888f6fede966b1"
   },
   "quality_checks": 8,
   "sessions": 560,
