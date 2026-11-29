@@ -20,6 +20,12 @@ def orchestrate_refresh(service, root, last_confirmed_snapshot=None, now=None,
         updated = service.update_snapshot(plan["target_snapshot"])
         if updated["status"] != 200:
             return {"status": "unconfirmed", "stage": "parameter_update", "plan": plan}
+    readback = service.parameters()["body"]["value"]
+    verified = [p for p in readback if p.get("name") == "SnapshotId"]
+    if len(verified) != 1 or verified[0].get("currentValue") != plan["target_snapshot"]:
+        return {"status": "unconfirmed", "stage": "parameter_readback", "plan": plan}
+    if not can_start_refresh(service.refresh_history()):
+        return {"status": "blocked", "reason": "unfinished refresh", "plan": plan}
     submitted = service.start_refresh()
     request_id = submitted.get("request_id")
     if submitted["status"] != 202 or not request_id:
