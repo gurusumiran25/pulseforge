@@ -66,7 +66,7 @@ def report_sources(root=ROOT):
         "executive": ["Executive KPIs", "Sessions over time", "Observed funnel stages", "Net revenue over time"],
         "journey": ["Journey KPIs", "Observed funnel stages", "Purchase conversion trend", "Events by type"],
         "payments": ["Payment KPIs", "Payment outcomes", "Revenue and refunds"],
-        "customers": ["Customer KPIs", "Observed cohort retention", "Customer RFM", "Daily active customers"],
+        "customers": ["Customer KPIs", "Day 1 observed cohort retention", "Customer RFM", "Daily active customers"],
         "products": ["Product KPIs", "Views by category", "Views by product", "Product views over time"],
         "quality": ["Volume checks", "Daily event volume"],
         "insights": ["Growth KPIs", "Current versus prior sessions", "Rolling seven-day sessions"],
