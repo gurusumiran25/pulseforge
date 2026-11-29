@@ -81,6 +81,14 @@ def test_daily_publication_quality_and_dates(tmp_path):
     assert kpis["sessions"] == result["sessions"]
     assert kpis["paid_sessions"] == result["paid_sessions"]
     evidence = expected_evidence(bi_root, now=datetime(2026, 11, 23, tzinfo=timezone.utc))
+    quality = evidence["quality"]
+    assert quality["event_quality_pass"] is True
+    assert 0 <= quality["event_age_hours"] <= 48
+    assert quality["events"] == evidence["unfiltered"]["events"]
+    assert quality["sessions"] == evidence["unfiltered"]["sessions"]
+    for key in ("duplicate_events", "missing_event_fields", "orphan_event_sessions",
+                "orphan_event_customers", "orphan_event_dates"):
+        assert quality[key] == 0
     assert evidence["snapshot"] == pointer["snapshot"]
     assert evidence["unfiltered"] == kpis
     assert evidence["by_currency"]
@@ -128,6 +136,14 @@ def test_fourteen_day_growth_acceptance(tmp_path):
                                days=14, sessions_per_day=4, bi_output_dir=bi_root)
     assert result["sessions"] == 56
     evidence = expected_evidence(bi_root, now=datetime(2026, 11, 23, tzinfo=timezone.utc))
+    quality = evidence["quality"]
+    assert quality["event_quality_pass"] is True
+    assert 0 <= quality["event_age_hours"] <= 48
+    assert quality["events"] == evidence["unfiltered"]["events"]
+    assert quality["sessions"] == evidence["unfiltered"]["sessions"]
+    for key in ("duplicate_events", "missing_event_fields", "orphan_event_sessions",
+                "orphan_event_customers", "orphan_event_dates"):
+        assert quality[key] == 0
     snapshot = bi_root / evidence["snapshot"]
     tables = {p.name: p.read_bytes() for p in snapshot.glob("*.csv")}
     metrics = period_metrics(tables, "2026-11-16", "2026-11-22")
