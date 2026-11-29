@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from services.analytics.bi_kpis import reference_kpis
+from services.analytics.bi_quality import quality_metrics
 from services.analytics.bi_refresh import verify_refresh
 
 
@@ -27,6 +28,7 @@ def expected_evidence(root, now=None):
         **verified,
         "evidence_type": "python_reference_not_native_runtime",
         "scope": "entire_snapshot",
+        "quality": quality_metrics(tables, now=now),
         "unfiltered": reference_kpis(tables),
         "by_currency": {c: reference_kpis(tables, c) for c in currencies},
     }
