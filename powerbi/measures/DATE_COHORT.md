@@ -37,11 +37,11 @@ Observed Cohort Retention =
     VAR C = SELECTEDVALUE(DimDate[date_utc])
     VAR N = SELECTEDVALUE(CohortDay[Value], 1)
     VAR SnapshotEndDate = CALCULATE(MAX(DimDate[date_utc]), REMOVEFILTERS(DimDate))
-    VAR Members = FILTER(VALUES(DimCustomer[user_id]),
+    VAR CohortCustomerSet = FILTER(VALUES(DimCustomer[user_id]),
         CALCULATE(MIN(FactDailyUser[date_utc]), REMOVEFILTERS(DimDate)) = C)
-    VAR Returned = FILTER(Members,
+    VAR ReturningCustomerSet = FILTER(CohortCustomerSet,
         CALCULATE(COUNTROWS(FactDailyUser), REMOVEFILTERS(DimDate), DimDate[date_utc] = C+N) > 0)
-    RETURN IF(NOT ISBLANK(C) && NOT ISBLANK(N) && C+N <= SnapshotEndDate, DIVIDE(COUNTROWS(Returned), COUNTROWS(Members)))
+    RETURN IF(NOT ISBLANK(C) && NOT ISBLANK(N) && C+N <= SnapshotEndDate, DIVIDE(COUNTROWS(ReturningCustomerSet), COUNTROWS(CohortCustomerSet)))
 ```
 
 Native engine tests pending. A missing activity date is treated as zero only within a verified complete snapshot. Use cohort offsets 1, 3 and 7 for report cards.
