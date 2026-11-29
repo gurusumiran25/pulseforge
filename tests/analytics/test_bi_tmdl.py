@@ -5,7 +5,7 @@ from services.analytics.bi_tmdl import generate_model_sources, measure_sources
 
 def test_measure_completeness():
     measures = measure_sources()
-    assert len(measures) == 34
+    assert len(measures) == 42
     assert "Observed Cohort Retention" in measures
     assert "RETURN IF" in measures["Observed Cohort Retention"]
     assert "HASONEVALUE" in measures["Net Revenue"]
@@ -15,7 +15,7 @@ def test_model_sources():
     sources = generate_model_sources(snapshot_id="a" * 64)
     assert len([p for p in sources if p.startswith("tables/")]) == 10
     assert sources["relationships.tmdl"].count("relationship ") == 12
-    assert sources["tables/FactEvent.tmdl"].count("\tmeasure ") == 34
+    assert sources["tables/FactEvent.tmdl"].count("\tmeasure ") == 42
     assert "List.Dates" in sources["tables/DimDate.tmdl"]
     assert "GENERATESERIES" in sources["tables/CohortDay.tmdl"]
     assert "DateTimeZone.SwitchZone" in sources["tables/FactEvent.tmdl"]
