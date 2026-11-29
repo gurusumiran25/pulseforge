@@ -49,6 +49,23 @@ def visual_source(name, kind, position, roles, title):
                     "selector": {"metadata": measure["queryRef"]},
                     "properties": {"color": {"solid": {"color": {"expr": expr}}}}
                 }]
+    if kind == "cardVisual":
+        exceptions = {"Duplicate Events", "Missing Event Fields", "Orphan Event Sessions",
+                      "Orphan Event Customers", "Orphan Event Dates"}
+        for measure in roles.get("Data", []):
+            metric = measure["nativeQueryRef"]
+            if metric not in exceptions and metric != "Event Quality Status":
+                continue
+            target = "'PASS'" if metric == "Event Quality Status" else "0D"
+            expr = {"Conditional": {"Cases": [{
+                "Condition": {"Comparison": {"ComparisonKind": 0,
+                    "Left": measure["field"], "Right": {"Literal": {"Value": target}}}},
+                "Value": {"Literal": {"Value": "'#15803D'"}}
+            }], "DefaultValue": {"Literal": {"Value": "'#B91C1C'"}}}}
+            document["visual"].setdefault("objects", {}).setdefault("calloutValue", []).append({
+                "selector": {"metadata": measure["queryRef"]},
+                "properties": {"color": {"solid": {"color": {"expr": expr}}}}
+            })
     return document
 
 
