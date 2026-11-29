@@ -147,13 +147,12 @@
           "fields": []
         },
         {
-          "type": "matrix",
+          "type": "table",
           "measures": [
             "Observed Cohort Retention"
           ],
           "fields": [
-            "DimDate.date_utc",
-            "CohortDay.Value"
+            "DimDate.date_utc"
           ]
         },
         {
