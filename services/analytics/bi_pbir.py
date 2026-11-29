@@ -68,7 +68,7 @@ def report_sources(root=ROOT):
         "payments": ["Payment KPIs", "Payment outcomes", "Revenue and refunds"],
         "customers": ["Customer KPIs", "Day 1 observed cohort retention", "Customer RFM", "Daily active customers"],
         "products": ["Product KPIs", "Views by category", "Views by product", "Product views over time"],
-        "quality": ["Volume checks", "Daily event volume"],
+        "quality": ["Event health and freshness", "Daily event volume", "Integrity exceptions", "Latest event (UTC)"],
         "insights": ["Growth KPIs", "Current versus prior sessions", "Rolling seven-day sessions"],
     }
     ids = [p["id"] for p in spec["pages"]]
