@@ -1,13 +1,13 @@
 {
-  "as_of_utc": "2026-12-19",
+  "as_of_utc": "2026-12-20",
   "days": 14,
-  "events": 2630,
-  "paid_sessions": 232,
+  "events": 2633,
+  "paid_sessions": 233,
   "payment_sidecar": {
-    "bronze_sha256": "f66eb8e1d95b086b353d6cb4b5711fc43d02fb1a4ba932acff2a16d19d566bc2",
-    "rows": 232,
+    "bronze_sha256": "4b35ba1cea15dbe60aad1ff6e056adf816f3e1aa4b29837c2599c8a22603e1b2",
+    "rows": 233,
     "schema_version": 1,
-    "sha256": "a6965ee564bd655c363550b34686e1f2f265d2628077b8d5de955c02873f88a7"
+    "sha256": "9078cfd060bf44064b5488b1b398e7c5abf6caf0767fd91496dcc0ed19638308"
   },
   "quality_checks": 8,
   "sessions": 560,
