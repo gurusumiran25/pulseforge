@@ -307,3 +307,7 @@ The repository includes dbt DuckDB Bronze/Silver/Gold transformations, a one-sho
 ## Agile delivery and user stories
 
 See the [Jira-style Agile delivery plan](docs/AGILE_DELIVERY_PLAN.md) for the product goal, personas, prioritized epics, user stories, acceptance criteria, proposed sprint sequence and Definition of Done. This is portfolio planning documentation, not a claim of historical Jira usage or completed Scrum ceremonies.
+
+## License
+
+The original project code in this repository is licensed under the [MIT License](LICENSE). This license does not automatically apply to third-party dependencies, external datasets, trademarks, or other materials that may be referenced; those remain subject to their respective licenses and terms.
