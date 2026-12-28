@@ -8,6 +8,22 @@ PulseForge is an actively developed Python portfolio project exploring synthetic
 
 **Status:** The repository includes a reproducible synthetic end-to-end portfolio demonstration and isolated broker-backed CI, but it is **not a production-deployed analytics platform**. Live broker integration, continuously deployed monitoring, and automatic production self-healing are not covered by the standard CI workflow.
 
+## Latest public synthetic feed snapshot
+
+<sub>Published 2026-12-28 UTC · synthetic demonstration data, not real customer activity</sub>
+
+| Feed metric | Latest value |
+| --- | ---: |
+| Events | 2,673 |
+| Sessions | 560 |
+| Sessions with payment | 256 |
+| Paid-session share | 45.71% |
+| Semantic quality checks | 8 passed |
+
+Evidence: [scheduled publisher run #37](https://github.com/gurusumiran25/pulseforge/actions/runs/52273674307) · [remote feed smoke #71](https://github.com/gurusumiran25/pulseforge/actions/runs/52273806042) · [independent feed-health monitor #74](https://github.com/gurusumiran25/pulseforge/actions/runs/52273806144) · [full case study](docs/PORTFOLIO_CASE_STUDY.md).
+
+This is a dated synthetic snapshot; the public feed refreshes automatically. The paid-session share is not real customer conversion or business impact.
+
 ## Explore the portfolio
 
 - [Professional portfolio case study](docs/PORTFOLIO_CASE_STUDY.md) — business objectives, architecture, synthetic metrics and engineering tradeoffs.
