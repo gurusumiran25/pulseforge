@@ -28,7 +28,9 @@ This is a dated synthetic snapshot; the public feed refreshes automatically. The
 
 - [Professional portfolio case study](docs/PORTFOLIO_CASE_STUDY.md) — business objectives, architecture, synthetic metrics and engineering tradeoffs.
 
-- [Public synthetic analytics dashboard](https://pulseforge-analytics.streamlit.app/) — free hosting may require a wake-up; [hosted Chromium acceptance passed on 2026-11-28](https://github.com/gurusumiran25/pulseforge/actions/runs/46119491797) (synthetic demo; not a production deployment).
+- [Public synthetic analytics dashboard](https://pulseforge-analytics.streamlit.app/) — free hosting may require a wake-up; [hosted Chromium acceptance passed on 2026-12-28](https://github.com/gurusumiran25/pulseforge/actions/runs/52297534051) (synthetic demo; not a production deployment).
+![Live hosted dashboard screenshot](docs/assets/hosted-dashboard.png)
+
 - [Architecture and engineering boundaries](docs/architecture.md)
 - [Reproducible demo and interview talking points](docs/PORTFOLIO_DEMO.md)
 - [Release acceptance checklist](docs/RELEASE_CHECKLIST.md)
