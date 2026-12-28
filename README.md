@@ -291,3 +291,7 @@ The repository includes dbt DuckDB Bronze/Silver/Gold transformations, a one-sho
 - [Local-first decision](docs/decisions/0001-local-first.md)
 
 **Project status (2026-11-28):** The frozen candidate `920e3f284b8642301bbf13ce5184a79101b51f95` passed [M77 exact-SHA validation](https://github.com/gurusumiran25/pulseforge/actions/runs/46119216023), [hosted browser acceptance](https://github.com/gurusumiran25/pulseforge/actions/runs/46119491797), [scheduled publisher evidence](https://github.com/gurusumiran25/pulseforge/actions/runs/46119695545), [monitor evidence](https://github.com/gurusumiran25/pulseforge/actions/runs/46120661713), [tracked-content scanning](https://github.com/gurusumiran25/pulseforge/actions/runs/46121166288) and [Gitleaks history scanning](https://github.com/gurusumiran25/pulseforge/actions/runs/46121418892). Synthetic portfolio demo only; official `v1.0.0` tag/release has not yet been published. See [release checklist](docs/RELEASE_CHECKLIST.md) for evidence limits.
+
+## Agile delivery and user stories
+
+See the [Jira-style Agile delivery plan](docs/AGILE_DELIVERY_PLAN.md) for the product goal, personas, prioritized epics, user stories, acceptance criteria, proposed sprint sequence and Definition of Done. This is portfolio planning documentation, not a claim of historical Jira usage or completed Scrum ceremonies.
