@@ -296,6 +296,7 @@ The repository includes dbt DuckDB Bronze/Silver/Gold transformations, a one-sho
 
 - [Business Requirements Document (BRD)](docs/BRD.md) — business problem, scope, stakeholders, requirements and success measures.
 - [Requirements Traceability Matrix (RTM)](docs/RTM.md) — requirement-to-evidence mapping, UAT scenarios and known delivery gaps.
+- [UAT test cases](docs/UAT_TEST_CASES.md) — test IDs, preconditions, steps, expected results and execution status.
 
 ## Agile delivery and user stories
 
