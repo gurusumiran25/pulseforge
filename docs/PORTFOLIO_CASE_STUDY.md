@@ -22,19 +22,21 @@ Product analysts need to identify conversion friction, understand payment outcom
 
 The broker-backed integration and scheduled public analytics batch are separate paths. The public dashboard reads verified CSV rather than querying DuckDB directly. See [architecture](architecture.md) and [demo evidence](PORTFOLIO_DEMO.md).
 
-## Measured demonstration snapshot
+## Current published synthetic snapshot
 
-The [published status](../data/public/status.json) recorded the following on 2026-11-25 UTC. This is a historical synthetic snapshot; the linked file changes as new data is published.
+The public feed's [status record](../data/public/status.json) reports the following snapshot as of **2026-12-28 UTC**. It is refreshed by automation, so these values are a dated example rather than permanent project constants.
 
 | Metric | Value | Interpretation |
 | --- | ---: | --- |
-| Events | 2,634 | Generated behavioral records |
+| Events | 2,673 | Generated behavioral records |
 | Sessions | 560 | 40 sessions/day across 14 days |
-| Sessions with payment | 240 | Synthetic paid-session count |
-| Paid-session share | 42.86% | 240 / 560, not real customer conversion |
-| Semantic quality checks | 8 | Publication status reported passed |
+| Sessions with payment | 256 | Synthetic paid-session count |
+| Paid-session share | 45.71% | 256 / 560; not real customer conversion |
+| Semantic quality checks | 8 passed | Publication quality status |
 
-These numbers demonstrate the analytics pipeline, not actual business uplift, production throughput or real customer behavior.
+These values describe generated data only. They are not actual business uplift, real customer behavior, production throughput or realized commercial outcomes.
+
+The **2026-12-28** scheduled publisher completed successfully ([run #37](https://github.com/gurusumiran25/pulseforge/actions/runs/52273674307)); the remote dashboard feed smoke ([run #71](https://github.com/gurusumiran25/pulseforge/actions/runs/52273806042)) and independent feed-health monitor ([run #74](https://github.com/gurusumiran25/pulseforge/actions/runs/52273806144)) also completed successfully. These runs validate the scheduled synthetic feed and remote integrity checks, not continuous production uptime.
 
 ## Engineering decisions and tradeoffs
 
