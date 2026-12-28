@@ -40,6 +40,7 @@ The two paths are **separately validated integrations**, not one deployed contin
 | M41–M43 | Offline health checks, eight semantic checks and enforced real dbt quality gate | Continuous production monitoring |
 | M44 | Clean-install dependency extras and dashboard/warehouse smoke CI | Fully pinned dependency lock |
 | M45 | One-command real synthetic SQLite → Bronze → dbt → quality → health → dashboard metric parity | Live broker in same command |
+| M80 | Hosted Streamlit URL inspected with real Chromium; screenshot capture step was part of the workflow | Continuous browser monitoring or a currently retained screenshot artifact |
 
 ## Demo narrative for interviews
 
@@ -65,7 +66,7 @@ Install `.[dev,portfolio]` and run `python -m services.analytics.portfolio_demo 
 
 ## Known gaps / next milestones
 
-- Streamlit AppTest rendering is covered by dedicated CI; deployed browser-level visual UX remains unverified.
+- Streamlit AppTest rendering is covered by dedicated CI. A hosted Chromium acceptance run passed on 2026-11-28 for commit `920e3f284b8642301bbf13ce5184a79101b51f95`; its 14-day screenshot artifact is no longer available, so a fresh visual capture is still needed for the portfolio gallery.
 - Direct Kafka-to-warehouse streaming ingestion and orchestration.
 - Recovery after consumer rebalance and sustained load tests.
 - Production secrets, observability, hosting, and scaling.
