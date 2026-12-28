@@ -15,7 +15,7 @@ on:
       - 'tests/release/test_m80_hosted_dashboard.py'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   browser-acceptance:
@@ -46,3 +46,16 @@ jobs:
           path: dashboard-acceptance.png
           if-no-files-found: ignore
           retention-days: 90
+
+      - name: Publish verified screenshot to repository
+        if: success() && github.event_name != 'pull_request'
+        run: |
+          mkdir -p docs/assets
+          cp dashboard-acceptance.png docs/assets/hosted-dashboard.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/assets/hosted-dashboard.png
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: refresh hosted dashboard screenshot"
+            git push
+          fi
