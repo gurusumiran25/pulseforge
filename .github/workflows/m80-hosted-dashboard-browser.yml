@@ -45,4 +45,4 @@ jobs:
           name: m80-hosted-dashboard-evidence
           path: dashboard-acceptance.png
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 90
